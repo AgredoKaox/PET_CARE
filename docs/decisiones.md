@@ -12,7 +12,7 @@
 ## Interactividad
 
 - Se usarán scripts clásicos y objetos globales bajo `window.PetCare`.
-- La navegación, pestañas, modales y acciones de demostración se organizan en `assets/js/components/menu.js`, `tabs.js`, `modal.js`, `auth-flows.js` y `prototype-actions.js`.
+- La navegación, pestañas, modales, datos de mascota y acciones de demostración se organizan en `assets/js/components/`.
 - No se usarán módulos ES para permitir abrir el prototipo con doble clic.
 
 ## Responsive
@@ -24,6 +24,7 @@
 ## Refactor visual de las pantallas internas
 
 - Se reutilizan las 17 rutas existentes y se mantiene el HTML compartido duplicado en cada página; la navegación lateral se ajusta al rol y a las rutas disponibles.
+- Se agregan `pages/dueno-mascota-detalle.html` y `pages/dueno-mascota-editar.html` como subpáginas de Mis mascotas, manteniendo el patrón de panel y navegación existente.
 - [SUPUESTO] Las cifras y algunos registros que no se alcanzan a leer con claridad en el PDF se completan con datos demostrativos coherentes con el prototipo.
 - Los formularios y acciones de gestión muestran validación y cambios visuales de demostración, pero no guardan datos; los filtros siguen siendo solo visuales y no consultan información.
 - Los enlaces legales y de soporte llevan a `pages/informacion.html`, donde se informa que el contenido aún está pendiente sin inventar términos legales.
@@ -44,5 +45,7 @@
 
 ## Acciones demostrativas
 
-- Los formularios de gestión, las acciones sobre citas, dosis, notificaciones y solicitudes muestran cambios solo en la pantalla actual; el estado no persiste al recargar y no se usa `localStorage` ni `sessionStorage`.
+- Los formularios de gestión y acciones sobre citas, dosis, notificaciones y solicitudes siguen siendo demostrativos y no conservan cambios entre páginas.
+- Las fichas de mascotas son la excepción solicitada: `assets/js/components/pet-data.js` guarda altas y ediciones en `sessionStorage`, para mantenerlas en la misma pestaña y eliminarlas al cerrarla. La lista, ficha, edición y contador del dashboard consumen este mismo estado. No se utiliza `localStorage`.
+- [SUPUESTO] En navegadores que bloqueen `sessionStorage` bajo `file://`, se recomienda ejecutar el servidor local indicado en el README. Los errores de lectura o escritura se notifican en la interfaz.
 - La pantalla `pages/recuperar-contrasena.html` valida el correo, pero explica que no se envía un mensaje porque el prototipo no tiene backend.

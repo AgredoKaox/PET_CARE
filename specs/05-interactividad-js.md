@@ -6,6 +6,7 @@ Comportamientos de interfaz en JavaScript vanilla, sin dependencias: **menú de 
 Restricciones:
 - No hay lógica de negocio ni datos dinámicos.
 - No se usa `localStorage`.
+- Las fichas de mascotas son una excepción de estado demostrativo: altas y ediciones se guardan en `sessionStorage` y se eliminan al cerrar la pestaña.
 - Los componentes deben degradar bien: si JS falla, la página sigue siendo legible.
 - Cada módulo exporta una función `init()` y se inicializa solo si el elemento existe en la página.
 - La visibilidad de contraseña solo cambia el tipo del campo y actualiza `aria-pressed` y `aria-label`; no valida credenciales.
@@ -140,6 +141,13 @@ Usar el elemento nativo `<dialog>` con `showModal()` y `close()`. Reduce código
 - `password-toggle.js` inicializa los botones `[data-password-toggle]`; cada botón apunta al campo mediante `data-target`. Al pulsarlo alterna entre `password` y `text`, actualiza `aria-pressed` y cambia el nombre accesible entre "Mostrar contraseña" y "Ocultar contraseña".
 - `password-strength.js` observa el campo marcado con `[data-password-strength-input]` y actualiza el texto, el nivel accesible y tres segmentos visuales. Los niveles son baja, media y alta; es un indicador orientativo, no una validación de seguridad real.
 - Ambos scripts usan scripts clásicos bajo `window.PetCare` para mantener compatibilidad con apertura mediante `file://`.
+
+### 5.5 Estado temporal de mascotas
+
+- `assets/js/components/pet-data.js` administra las fichas de demostración y las fichas creadas o editadas.
+- Se usa la clave de sesión `petcare.session.pets.v1`; no se usa `localStorage`.
+- La interfaz debe mostrar un error accesible si el navegador bloquea el almacenamiento o si el estado no puede leerse o escribirse.
+- Las páginas de detalle y edición reciben el identificador de mascota mediante `?id=...`; si no existe durante la pestaña actual, muestran un mensaje de regreso a la lista.
 
 ---
 

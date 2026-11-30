@@ -13,6 +13,8 @@ Leyenda: **[DISEÑO]** = observado en el PDF. **[SUPUESTO]** = valor propuesto. 
 | `--color-primary-700` | `#2E7D32` | [SUPUESTO] | Botones y textos verdes; cumple contraste 4.5:1 con blanco |
 | `--color-primary-50` | `#E8F5E9` | [DISEÑO] fondo verde pálido de acceso y ítem activo del menú | Fondos de selección |
 | `--color-primary-100` | `#C8E6C9` | [SUPUESTO] | Bordes de elementos seleccionados |
+| `--color-accent-lilac` | `#7353A6` | [SUPUESTO] | Acento para distinguir datos de ficha |
+| `--color-accent-lilac-50` | `#F0EBF8` | [SUPUESTO] | Fondo suave de información complementaria |
 
 > Nota de contraste: `#4CAF50` sobre blanco tiene una relación aproximada de 2.8:1, por debajo del mínimo AA para texto. Por eso el texto y los botones con texto blanco usan `--color-primary-700`.
 

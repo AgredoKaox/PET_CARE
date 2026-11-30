@@ -8,5 +8,6 @@ if (window.PetCare) {
     if (window.PetCare.initPasswordStrength) window.PetCare.initPasswordStrength();
     if (window.PetCare.initAuthFlows) window.PetCare.initAuthFlows();
     if (window.PetCare.initPrototypeActions) window.PetCare.initPrototypeActions();
+    if (window.PetCare.initPetData) window.PetCare.initPetData();
     }
 });

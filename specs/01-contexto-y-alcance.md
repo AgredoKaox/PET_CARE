@@ -1,10 +1,10 @@
 # 01 — Contexto y alcance
 
 ## Qué es
-PetCare es una plataforma de gestión de salud animal con tres roles: **Dueño de mascota**, **Veterinario** y **Administrador**. El prototipo replica visualmente su diseño en 17 pantallas.
+PetCare es una plataforma de gestión de salud animal con tres roles: **Dueño de mascota**, **Veterinario** y **Administrador**. El prototipo replica visualmente su diseño en 17 pantallas y añade dos subpáginas de ficha de mascota.
 
 ## Objetivo del prototipo
-Un front-end estático, navegable y responsive que replique con fidelidad el diseño visual de las pantallas de referencia, con interacciones básicas (menú, tabs, modales). No incluye backend, autenticación real ni persistencia.
+Un front-end estático, navegable y responsive que replique con fidelidad el diseño visual de las pantallas de referencia, con interacciones básicas (menú, tabs, modales). No incluye backend ni autenticación real; las altas y ediciones de mascotas se conservan solo durante la sesión de la pestaña.
 
 ## Pantallas de referencia [DISEÑO]
 
@@ -28,6 +28,13 @@ Un front-end estático, navegable y responsive que replique con fidelidad el dis
 | 16 | Medicamentos | Admin | Tabla con resumen |
 | 17 | Especies y razas | Admin | Tres columnas |
 
+### Subpáginas añadidas
+
+| Pantalla | Rol | Tipo |
+|---|---|---|
+| Ficha de salud de mascota | Dueño | Detalle de perfil con accesos a vacunas y notas |
+| Editar ficha de mascota | Dueño | Formulario para actualizar datos generales |
+
 ## Componentes transversales [DISEÑO]
 - Navegación lateral fija (sidebar) en vistas internas, con etiqueta de rol arriba.
 - Encabezado superior con breadcrumb ("Plataforma / Sección") y selector de rol (Dueño | Veterinario | Admin).
@@ -46,10 +53,12 @@ Un front-end estático, navegable y responsive que replique con fidelidad el dis
 - Accesibilidad básica AA.
 
 **Fuera del alcance**
-- Backend, base de datos, autenticación, validación real de formularios.
+- Backend, base de datos, autenticación real y persistencia entre sesiones.
 - Gráficos con datos dinámicos (se usan barras estáticas o un SVG fijo).
 - Carga de archivos real (se muestra la zona de arrastre sin lógica).
 - Lógica de estados de solicitud o de dosis.
+
+**Ampliación temporal:** el alta y edición de perfiles de mascota usa `sessionStorage`; el estado desaparece al cerrar la pestaña y no sustituye una base de datos.
 
 ## Decisiones pendientes [PENDIENTE]
 

@@ -93,7 +93,7 @@
 
     document.addEventListener('submit', function (event) {
       const form = event.target;
-      if (!(form instanceof HTMLFormElement) || form.matches('[data-auth-form]')) return;
+      if (!(form instanceof HTMLFormElement) || form.matches('[data-auth-form], [data-pet-form]')) return;
 
       event.preventDefault();
       if (!form.checkValidity()) {

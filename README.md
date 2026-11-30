@@ -4,9 +4,9 @@
 
 PetCare es un prototipo front-end estático de una plataforma de gestión de salud animal.
 Muestra paneles para propietarios, veterinarios y administradores, junto con mascotas, citas, vacunas, tratamientos, notas y catálogos.
-Incluye 17 pantallas navegables, maquetadas con HTML5, CSS3 y JavaScript vanilla.
-No contiene backend, autenticación real, persistencia ni lógica de negocio.
-Las interacciones incluyen menú móvil, pestañas, modales y controles visuales de contraseña en las pantallas de acceso.
+Incluye las 17 pantallas originales y dos subpáginas nuevas para consultar y editar la ficha de una mascota, maquetadas con HTML5, CSS3 y JavaScript vanilla.
+No contiene backend, autenticación real ni lógica de negocio. Los datos de mascotas se conservan temporalmente en la pestaña actual.
+Las interacciones incluyen menú móvil, pestañas, modales, controles visuales de contraseña y gestión de fichas de mascotas durante la sesión actual.
 
 ## Tecnologías
 
@@ -63,6 +63,8 @@ petcare-prototipo/
 | 15 | Clínicas | `pages/admin-clinicas.html` | Admin |
 | 16 | Medicamentos | `pages/admin-medicamentos.html` | Admin |
 | 17 | Especies y razas | `pages/admin-especies.html` | Admin |
+| 18 | Ficha de salud de mascota | `pages/dueno-mascota-detalle.html` | Dueño |
+| 19 | Editar ficha de mascota | `pages/dueno-mascota-editar.html` | Dueño |
 
 ## Paleta y tokens
 
@@ -102,6 +104,24 @@ Los breakpoints documentados son 576 px, 768 px, 1024 px y 1280 px.
 ## Supuestos y decisiones
 
 Las decisiones tomadas y los puntos pendientes se documentan en `docs/decisiones.md`.
+
+## Fichas y almacenamiento temporal
+
+- En **Mis mascotas**, puedes crear un perfil y abrir su ficha; desde la ficha puedes editar sus datos generales.
+- Los perfiles de demostración se mantienen como datos iniciales. Los cambios y perfiles creados se escriben en `sessionStorage` y se comparten entre las páginas abiertas en la misma pestaña.
+- Al cerrar la pestaña, el navegador elimina este estado temporal. No se guarda información en `localStorage`, cookies ni un servidor.
+- `sessionStorage` puede estar restringido por las políticas del navegador para páginas `file://`. Si el navegador bloquea el almacenamiento al abrir con doble clic, usa el servidor local de arriba; la interfaz mostrará un error en lugar de confirmar un guardado fallido.
+- Solo se persisten los campos generales de las fichas; la carga de fotos y el resto de formularios siguen siendo demostrativos.
+
+## Pruebas
+
+Con Node.js 18 o posterior, ejecuta las pruebas unitarias del almacenamiento:
+
+```sh
+node --test tests/pet-data.test.js
+```
+
+Prueba manual recomendada: crear una mascota, verificar el contador del dashboard, navegar a su ficha, editarla y volver a **Mis mascotas** para confirmar los cambios; cierra la pestaña y abre otra para verificar que el estado empieza de nuevo.
 
 ## Datos de ejemplo
 
