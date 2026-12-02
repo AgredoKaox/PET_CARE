@@ -3,10 +3,22 @@
   const STORAGE_KEY = 'petcare.session.pets.v1';
   let feedbackTimer = 0;
   const DEFAULT_PETS = [
-    { id: 'luna', name: 'Luna', species: 'Perro', breed: 'Golden Retriever', birthDate: '2023-09-12', weight: '28', sex: 'Hembra', microchip: '985 121 234 567 890' },
-    { id: 'tobias', name: 'Tobias', species: 'Gato', breed: 'Persa', birthDate: '', weight: '5', sex: 'Macho', microchip: '' },
-    { id: 'pelusa', name: 'Pelusa', species: 'Gato', breed: 'Angora', birthDate: '', weight: '4', sex: 'Hembra', microchip: '' }
+    { id: 'luna', name: 'Luna', species: 'Perro', breed: 'Golden Retriever', birthDate: '2023-09-12', weight: '28', sex: 'Hembra' },
+    { id: 'tobias', name: 'Tobias', species: 'Gato', breed: 'Persa', birthDate: '', weight: '5', sex: 'Macho' },
+    { id: 'pelusa', name: 'Pelusa', species: 'Gato', breed: 'Angora', birthDate: '', weight: '4', sex: 'Hembra' }
   ];
+
+  function normalizePet(pet) {
+    return {
+      id: pet.id,
+      name: pet.name,
+      species: pet.species,
+      breed: pet.breed,
+      birthDate: pet.birthDate,
+      weight: pet.weight,
+      sex: pet.sex
+    };
+  }
 
   function getStorage() {
     try {
@@ -36,7 +48,7 @@
     if (!Array.isArray(pets) || pets.some((pet) => !pet || typeof pet.id !== 'string' || typeof pet.name !== 'string')) {
       throw new Error('El formato de las fichas temporales no es válido. Cierra y vuelve a abrir la pestaña para reiniciar la sesión.');
     }
-    return pets;
+    return pets.map(normalizePet);
   }
 
   function getPet(id) {
@@ -46,7 +58,7 @@
   function savePet(values, id) {
     const pets = getPets();
     const petId = id || 'mascota-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    const pet = Object.assign({}, values, { id: petId });
+    const pet = normalizePet(Object.assign({}, values, { id: petId }));
     const existingIndex = pets.findIndex((item) => item.id === petId);
 
     if (id && existingIndex === -1) {
@@ -143,7 +155,6 @@
         : '';
       setText(profile.querySelector('[data-pet-profile-birth-date]'), birthDate);
       setText(profile.querySelector('[data-pet-profile-weight]'), [featuredPet.sex, featuredPet.weight ? featuredPet.weight + ' kg' : ''].filter(Boolean).join(' · '));
-      setText(profile.querySelector('[data-pet-profile-microchip]'), featuredPet.microchip);
       const editLink = profile.querySelector('.card__actions a[href*="dueno-mascota-editar.html"]');
       if (editLink) editLink.href = 'dueno-mascota-editar.html?id=' + encodeURIComponent(featuredPet.id);
     }
@@ -190,8 +201,6 @@
     setText(container.querySelector('[data-pet-birth-date]'), birthDate);
     setText(container.querySelector('[data-pet-weight]'), pet.weight ? pet.weight + ' kg' : '');
     setText(container.querySelector('[data-pet-sex]'), pet.sex);
-    setText(container.querySelector('[data-pet-microchip]'), pet.microchip);
-
     const avatar = container.querySelector('[data-pet-avatar]');
     if (avatar) avatar.textContent = pet.name.slice(0, 2).toLocaleUpperCase('es-CO');
     const editLink = container.querySelector('[data-pet-edit-link]');
@@ -205,7 +214,6 @@
     form.elements.namedItem('birthDate').value = pet.birthDate || '';
     form.elements.namedItem('weight').value = pet.weight || '';
     form.elements.namedItem('sex').value = pet.sex || '';
-    form.elements.namedItem('microchip').value = pet.microchip || '';
   }
 
   function initPetData() {
@@ -258,8 +266,7 @@
         breed: String(values.get('breed') || '').trim(),
         birthDate: String(values.get('birthDate') || ''),
         weight: String(values.get('weight') || ''),
-        sex: String(values.get('sex') || ''),
-        microchip: String(values.get('microchip') || '').trim()
+        sex: String(values.get('sex') || '')
       };
 
       try {

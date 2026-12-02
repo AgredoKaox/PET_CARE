@@ -6,10 +6,6 @@
   --color-primary-50: #e8f5e9;
   /* [SUPUESTO] Borde para estados seleccionados con la paleta principal. */
   --color-primary-100: #c8e6c9;
-  /* [SUPUESTO] Acentos de apoyo para distinguir fichas sin salir de la paleta. */
-  --color-accent-lilac: #7353a6;
-  --color-accent-lilac-50: #f0ebf8;
-
   /* Colores — neutros */
   --color-bg: #f5f6f7;
   --color-surface: #ffffff;
@@ -40,9 +36,6 @@
   /* Tipografía — familias */
   /* [SUPUESTO] Sans geométrica basada en Inter y familias del sistema. */
   --font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", roboto, arial, sans-serif;
-  /* [SUPUESTO] Familia monoespaciada para lotes y microchips. */
-  --font-family-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
   /* Tipografía — tamaños */
   /* [SUPUESTO] Escala tipográfica basada en rem. */
   --font-size-xs: 0.75rem;

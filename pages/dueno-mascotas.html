@@ -131,16 +131,11 @@
               <button class="tabs__tab" id="tab-luna-notas" type="button" role="tab" aria-selected="false" aria-controls="panel-luna-notas">Notas</button>
             </div>
             <section class="tabs__panel" id="panel-luna-resumen" role="tabpanel" aria-labelledby="tab-luna-resumen">
-              <div class="screen-columns">
-                <dl class="screen-stack">
-                  <div class="screen-stack__item"><dt class="screen-stack__title">Especie y raza</dt><dd class="screen-stack__meta" data-pet-profile-species>Canino · Golden Retriever</dd></div>
-                  <div class="screen-stack__item"><dt class="screen-stack__title">Fecha de nacimiento</dt><dd class="screen-stack__meta" data-pet-profile-birth-date>12 de septiembre de 2023</dd></div>
-                </dl>
-                <dl class="screen-stack">
-                  <div class="screen-stack__item"><dt class="screen-stack__title">Sexo y peso</dt><dd class="screen-stack__meta" data-pet-profile-weight>Hembra · 28 kg</dd></div>
-                  <div class="screen-stack__item"><dt class="screen-stack__title">Microchip</dt><dd class="screen-stack__meta" data-pet-profile-microchip>985 121 234 567 890 · Chip activo</dd></div>
-                </dl>
-              </div>
+              <dl class="screen-stack">
+                <div class="screen-stack__item"><dt class="screen-stack__title">Especie y raza</dt><dd class="screen-stack__meta" data-pet-profile-species>Canino · Golden Retriever</dd></div>
+                <div class="screen-stack__item"><dt class="screen-stack__title">Fecha de nacimiento</dt><dd class="screen-stack__meta" data-pet-profile-birth-date>12 de septiembre de 2023</dd></div>
+                <div class="screen-stack__item"><dt class="screen-stack__title">Sexo y peso</dt><dd class="screen-stack__meta" data-pet-profile-weight>Hembra · 28 kg</dd></div>
+              </dl>
             </section>
             <section class="tabs__panel" id="panel-luna-vacunas" role="tabpanel" aria-labelledby="tab-luna-vacunas" hidden>
               <p>Esquema vigente. Próximo refuerzo antirrábico: 15 de agosto de 2027.</p>
@@ -182,7 +177,6 @@
         <div class="screen-form__field"><label class="screen-form__label" for="fecha-nacimiento-mascota">Fecha de nacimiento</label><input class="screen-form__input" id="fecha-nacimiento-mascota" name="birthDate" type="date"></div>
         <div class="screen-form__field"><label class="screen-form__label" for="peso-mascota">Peso (kg)</label><input class="screen-form__input" id="peso-mascota" name="weight" type="number" min="0" step="0.1"></div>
         <div class="screen-form__field"><label class="screen-form__label" for="sexo-mascota">Sexo</label><select class="screen-form__select" id="sexo-mascota" name="sex"><option value="">Selecciona</option><option>Hembra</option><option>Macho</option></select></div>
-        <div class="screen-form__field"><label class="screen-form__label" for="microchip-mascota">Microchip</label><input class="screen-form__input" id="microchip-mascota" name="microchip" type="text" autocomplete="off"></div>
         <div class="screen-form__field screen-form__field--full"><span class="screen-form__label">Foto de la mascota</span><input class="screen-form__file-input" id="foto-mascota" name="foto-mascota" type="file" accept="image/*" aria-label="Seleccionar foto de la mascota"><label class="button button--secondary screen-upload__button" for="foto-mascota">Seleccionar foto</label></div>
         <footer class="modal__footer screen-form__field--full"><button class="button button--secondary" type="button" data-modal-close>Cancelar</button><button class="button button--primary" type="submit">Guardar mascota</button></footer>
       </form>

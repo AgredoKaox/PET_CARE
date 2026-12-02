@@ -56,7 +56,6 @@
             <h1 id="titulo-editar-ficha" class="hero__title">Editar ficha</h1>
             <p class="hero__subtitle">Actualiza los datos generales de tu mascota.</p>
           </div>
-          <div class="hero__actions"><a class="button button--secondary" href="dueno-mascotas.html">Cancelar</a></div>
         </section>
 
         <p class="screen-summary screen-summary--warning" data-pet-missing role="status" hidden>
@@ -66,41 +65,47 @@
 
         <article class="card card--panel">
           <form class="screen-form" data-pet-form data-pet-mode="edit" aria-label="Editar datos de mascota">
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-nombre">Nombre</label>
-              <input class="screen-form__input" id="editar-nombre" name="name" type="text" autocomplete="off" required>
-            </div>
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-especie">Especie</label>
-              <select class="screen-form__select" id="editar-especie" name="species" required>
-                <option value="">Selecciona una especie</option>
-                <option>Perro</option><option>Gato</option><option>Conejo</option>
-              </select>
-            </div>
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-raza">Raza</label>
-              <input class="screen-form__input" id="editar-raza" name="breed" type="text" autocomplete="off">
-            </div>
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-nacimiento">Fecha de nacimiento</label>
-              <input class="screen-form__input" id="editar-nacimiento" name="birthDate" type="date">
-            </div>
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-peso">Peso (kg)</label>
-              <input class="screen-form__input" id="editar-peso" name="weight" type="number" min="0" step="0.1">
-            </div>
-            <div class="screen-form__field">
-              <label class="screen-form__label" for="editar-sexo">Sexo</label>
-              <select class="screen-form__select" id="editar-sexo" name="sex">
-                <option value="">Selecciona</option><option>Hembra</option><option>Macho</option>
-              </select>
-            </div>
-            <div class="screen-form__field screen-form__field--full">
-              <label class="screen-form__label" for="editar-microchip">Microchip</label>
-              <input class="screen-form__input" id="editar-microchip" name="microchip" type="text" autocomplete="off">
-            </div>
-            <p class="card__meta screen-form__field--full">Los cambios se conservan en esta pestaña y se eliminan al cerrarla.</p>
-            <footer class="card__actions screen-form__field--full">
+            <header class="screen-form__intro">
+              <h2 class="card__title">Datos de la mascota</h2>
+              <p class="card__meta">Organiza la información por categoría para mantener la ficha al día.</p>
+            </header>
+            <fieldset class="screen-form__group">
+              <legend class="screen-form__group-title">Identificación</legend>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-nombre">Nombre</label>
+                <input class="screen-form__input" id="editar-nombre" name="name" type="text" autocomplete="off" required>
+              </div>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-especie">Especie</label>
+                <select class="screen-form__select" id="editar-especie" name="species" required>
+                  <option value="">Selecciona una especie</option>
+                  <option>Perro</option><option>Gato</option><option>Conejo</option>
+                </select>
+              </div>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-raza">Raza</label>
+                <input class="screen-form__input" id="editar-raza" name="breed" type="text" autocomplete="off">
+              </div>
+            </fieldset>
+            <fieldset class="screen-form__group">
+              <legend class="screen-form__group-title">Características</legend>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-nacimiento">Fecha de nacimiento</label>
+                <input class="screen-form__input" id="editar-nacimiento" name="birthDate" type="date">
+              </div>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-sexo">Sexo</label>
+                <select class="screen-form__select" id="editar-sexo" name="sex">
+                  <option value="">Selecciona</option><option>Hembra</option><option>Macho</option>
+                </select>
+              </div>
+              <div class="screen-form__field">
+                <label class="screen-form__label" for="editar-peso">Peso (kg)</label>
+                <input class="screen-form__input" id="editar-peso" name="weight" type="number" min="0" step="0.1">
+              </div>
+            </fieldset>
+            <p class="card__meta screen-form__note">Los cambios se conservan en esta pestaña y se eliminan al cerrarla.</p>
+            <footer class="screen-form__actions">
               <a class="button button--secondary" href="dueno-mascotas.html">Cancelar</a>
               <button class="button button--primary" type="submit">Guardar cambios</button>
             </footer>

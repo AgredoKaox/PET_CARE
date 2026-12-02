@@ -36,8 +36,21 @@ test('returns demonstration pets without writing persistent state', () => {
 
   assert.equal(pets.length, 3);
   assert.equal(api.getPet('luna').name, 'Luna');
+  assert.equal(Object.prototype.hasOwnProperty.call(api.getPet('luna'), 'microchip'), false);
   assert.equal(api.getPet('missing'), null);
   assert.equal(values.size, 0);
+});
+
+test('removes unsupported legacy fields when reading and saving a pet', () => {
+  const { api, values } = createPetApi();
+  values.set('petcare.session.pets.v1', JSON.stringify([
+    { id: 'luna', name: 'Luna', species: 'Perro', microchip: 'dato anterior' }
+  ]));
+
+  assert.equal(Object.prototype.hasOwnProperty.call(api.getPet('luna'), 'microchip'), false);
+
+  api.savePet({ name: 'Luna', species: 'Perro', microchip: 'dato anterior' }, 'luna');
+  assert.equal(JSON.parse(values.get('petcare.session.pets.v1'))[0].microchip, undefined);
 });
 
 test('creates and updates a pet in session storage', () => {
